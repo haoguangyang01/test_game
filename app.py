@@ -5,8 +5,9 @@ from datetime import datetime
 
 app = Flask(__name__)
 
-# 数据存储文件
-DATA_FILE = 'game_data.json'
+# 使用绝对路径（PythonAnywhere 兼容）
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+DATA_FILE = os.path.join(BASE_DIR, 'game_data.json')
 
 def load_data():
     """加载玩家数据"""
