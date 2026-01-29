@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>看谁跑得快</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- 登录界面 -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <h1>看谁跑得快</h1>
+            <p class="subtitle">躲避子弹，挑战极限！</p>
+            <div class="login-form">
+                <input type="text" id="usernameInput" placeholder="输入你的昵称" maxlength="20">
+                <button id="loginBtn" onclick="login()">开始游戏</button>
+                <p class="info-text">不需要密码，直接输入昵称即可登录</p>
+            </div>
+            <button id="viewRankingBtn" class="ranking-btn" onclick="switchToRanking()">查看排名</button>
+        </div>
+    </div>
+
+    <!-- 游戏界面 -->
+    <div id="gameScreen" class="screen">
+        <div class="game-header">
+            <div class="game-info">
+                <span>玩家: <span id="playerName">Guest</span></span>
+                <span>存活时间: <span id="survivalTime">0</span>s</span>
+                <span>难度: <span id="difficultyLevel">1</span></span>
+                <span>子弹数: <span id="bulletCount">0</span></span>
+            </div>
+            <button id="pauseBtn" class="control-btn" onclick="togglePause()">暂停 (Enter)</button>
+            <button id="soundBtn" class="control-btn" onclick="toggleSound()">🔊</button>
+            <button id="exitBtn" class="control-btn" onclick="exitGame()">退出</button>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <div class="game-footer">
+            <p>控制: WASD 或 方向键 | 暂停: Enter</p>
+        </div>
+
+        <!-- 操作提示弹窗 -->
+        <div id="tutorialModal" class="modal hidden">
+            <div class="modal-content">
+                <h2>游戏说明</h2>
+                <div style="text-align: left; margin: 20px 0; line-height: 2;">
+                    <p>📋 <strong>游戏规则：</strong></p>
+                    <p style="margin-left: 20px; font-size: 14px;">躲避白色子弹，尽可能长时间生存</p>
+                    
+                    <p style="margin-top: 15px;">🎮 <strong>操作方法：</strong></p>
+                    <p style="margin-left: 20px; font-size: 14px;">
+                        • W / ↑ 向上移动<br>
+                        • A / ← 向左移动<br>
+                        • S / ↓ 向下移动<br>
+                        • D / → 向右移动
+                    </p>
+                    
+                    <p style="margin-top: 15px;">⏱️ <strong>快捷键：</strong></p>
+                    <p style="margin-left: 20px; font-size: 14px;">
+                        • Enter 暂停/继续<br>
+                        • Esc 返回菜单
+                    </p>
+                    
+                    <p style="margin-top: 15px;">📈 <strong>难度说明：</strong></p>
+                    <p style="margin-left: 20px; font-size: 14px;">
+                        • 前5秒：热身阶段，子弹较少<br>
+                        • 5-30秒：难度快速上升<br>
+                        • 30秒后：难度保持最高
+                    </p>
+                </div>
+                <p style="font-size: 14px; color: #999; margin-top: 20px;">按 Enter 开始游戏</p>
+                <button onclick="startGame()" style="margin-top: 20px;">开始游戏</button>
+            </div>
+        </div>
+        <div id="gameOverModal" class="modal hidden">
+            <div class="modal-content">
+                <h2>游戏结束</h2>
+                <p>存活时间: <span id="finalScore">0</span>秒</p>
+                <p>难度等级: <span id="finalLevel">1</span></p>
+                <p>恭喜！你的最高分是: <span id="bestScore">0</span>秒</p>
+                <p style="font-size: 14px; color: #999; margin-top: 20px;">按 Enter 再来一次，按 Esc 返回菜单</p>
+                <button onclick="restartGame()" style="margin-top: 20px;">再来一次</button>
+                <button onclick="exitGame()">返回菜单</button>
+            </div>
+        </div>
+
+        <!-- 暂停弹窗 -->
+        <div id="pauseModal" class="modal hidden">
+            <div class="modal-content">
+                <h2>游戏暂停</h2>
+                <p>存活时间: <span id="pauseTime">0</span>秒</p>
+                <p style="font-size: 14px; color: #999; margin-top: 20px;">按 Enter 继续，按 Esc 返回菜单</p>
+                <button onclick="togglePause()" style="margin-top: 20px;">继续游戏</button>
+                <button onclick="exitGame()">返回菜单</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 排名界面 -->
+    <div id="rankingScreen" class="screen">
+        <div class="ranking-container">
+            <h1>看谁跑得快</h1>
+            <h2>玩家排名</h2>
+            <div id="rankingList" class="ranking-list">
+                <div class="ranking-loading">加载中...</div>
+            </div>
+            <button onclick="switchToLogin()" class="back-btn">返回登录</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
